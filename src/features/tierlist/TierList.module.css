@@ -1,0 +1,313 @@
+.page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.center {
+  margin: 80px auto;
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.topBar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.board {
+  min-width: 520px;
+  background-color: #0e0e10;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+}
+
+[data-theme='light'] .board {
+  background-color: #d4d4d8;
+}
+
+.headerRow {
+  display: grid;
+  gap: 2px;
+}
+
+.cornerCell {
+  background-color: #1c1c1e;
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.colHeaderCell {
+  background-color: #252527;
+  height: 40px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+}
+
+.colTitleInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+
+.colTitleInput:focus {
+  text-decoration: underline;
+}
+
+.miniRemove {
+  position: absolute;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.miniRemove:hover {
+  background-color: rgba(239, 83, 80, 0.25);
+  color: #ffffff;
+}
+
+.tierRow {
+  display: grid;
+  gap: 2px;
+  min-height: 90px;
+}
+
+.tierBadge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  gap: 4px;
+}
+
+.tierLabelInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #121213;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+}
+
+.tierTools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.tierBadge:hover .tierTools,
+.tierBadge:focus-within .tierTools {
+  opacity: 1;
+}
+
+.colorPicker {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tierDeleteBtn {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #121213;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tierDeleteBtn:hover {
+  background-color: rgba(239, 83, 80, 0.85);
+  color: #ffffff;
+}
+
+.cell {
+  background-color: #18181a;
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  min-height: 90px;
+  transition: background-color 0.14s ease;
+}
+
+[data-theme='light'] .cell {
+  background-color: #fafafa;
+}
+
+.dropOver {
+  background-color: rgba(106, 170, 100, 0.16) !important;
+  outline: 2px dashed var(--green);
+  outline-offset: -3px;
+}
+
+.poolSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poolHeader {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.poolDrop {
+  min-height: 108px;
+  padding: 12px;
+  background-color: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+
+.poolEmpty {
+  margin: auto;
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.tile {
+  width: 74px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--card-inner);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.tile:hover {
+  transform: translateY(-2px);
+}
+
+.tileDragging {
+  opacity: 0.3;
+}
+
+.tileOverlay {
+  cursor: grabbing;
+  transform: scale(1.06);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  border-color: var(--green);
+}
+
+.tileMedia {
+  width: 74px;
+  height: 74px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tileImg {
+  width: 74px;
+  height: 74px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.tileName {
+  padding: 3px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #111113;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

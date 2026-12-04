@@ -1,0 +1,235 @@
+.page {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: fadeIn 0.2s ease;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty {
+  padding: 44px 20px;
+  border-radius: var(--radius-card);
+  border: 1px dashed var(--border);
+  background-color: var(--bg-elevated);
+  text-align: center;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.emptyActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionLabel {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.listGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.listCard {
+  background-color: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.listCard:hover {
+  border-color: var(--border-strong);
+  background-color: var(--card-hover);
+}
+
+.listCardSelected {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+.listTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.listTitle {
+  font-size: 16px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listTotal {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.lenPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lenPill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lenPillEmpty {
+  opacity: 0.4;
+}
+
+.listFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.editLink {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.editLink:hover {
+  color: var(--text);
+}
+
+.deleteLink {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deleteLink:hover {
+  color: var(--danger);
+}
+
+.lengthRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lenBtn {
+  width: 96px;
+  height: 76px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background-color: var(--card);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.lenBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background-color: var(--card-hover);
+}
+
+.lenBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lenBtnActive {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.lenBtnActive:hover:not(:disabled) {
+  background-color: #5d9b57;
+  border-color: #5d9b57;
+}
+
+.lenNum {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lenCount {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.startBar {
+  display: flex;
+  justify-content: flex-start;
+}

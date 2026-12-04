@@ -1,0 +1,7 @@
+services:
+  nsaygame:
+    build: .
+    container_name: nsaygame
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
