@@ -66,10 +66,10 @@ export function TierList() {
   const [showLabels, setShowLabels] = useState(true);
   const [exporting, setExporting] = useState(false);
   const defaultAnimate = useDefaultAnimationEnabled();
-  const [animateGifs, setAnimateGifs] = useState(defaultAnimate);
+  const [playVideos, setPlayVideos] = useState(defaultAnimate);
 
   useEffect(() => {
-    setAnimateGifs(defaultAnimate);
+    setPlayVideos(defaultAnimate);
   }, [defaultAnimate]);
 
   const tableRef = useRef<HTMLDivElement>(null);
@@ -196,7 +196,7 @@ export function TierList() {
     if (!tableRef.current || exporting || !template) return;
     setExporting(true);
     try {
-      // Let React switch GIFs to static poster frames before PNG capture
+      // Let React switch videos to static poster frames before PNG capture
       await new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       );
@@ -206,8 +206,8 @@ export function TierList() {
     }
   }
 
-  const hasGifs = template.items.some((it) => it.kind === 'gif');
-  const effectiveAnimate = animateGifs && !exporting;
+  const hasVideos = template.items.some((it) => it.kind === 'video');
+  const effectiveAnimate = playVideos && !exporting;
   const activeItem = activeId ? itemMap.get(activeId) ?? null : null;
   const poolIds = placements[POOL_CONTAINER] ?? [];
 
@@ -240,13 +240,13 @@ export function TierList() {
           >
             {showLabels ? 'Скрыть имена' : 'Показать имена'}
           </Button>
-          {hasGifs && (
+          {hasVideos && (
             <Button
               variant="secondary"
               size="sm"
-              onClick={() => setAnimateGifs((v) => !v)}
+              onClick={() => setPlayVideos((v) => !v)}
             >
-              {animateGifs ? '⏸ Пауза GIF' : '▶ Анимация GIF'}
+              {playVideos ? '⏸ Пауза MP4' : '▶ Играть MP4'}
             </Button>
           )}
           <Button variant="secondary" size="sm" onClick={handleReset}>

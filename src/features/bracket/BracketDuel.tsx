@@ -109,12 +109,9 @@ export function BracketDuel({ info, animate, canUndo, onPick, onUndo }: BracketD
             badge
             badgeSize="md"
             imgClassName={styles.photo}
+            alt=""
           />
-          <div className={styles.gradient} />
           {pickedSide === 'left' && <div className={styles.winHeart}>♥</div>}
-          <div className={styles.caption}>
-            <span className={styles.name}>{left.name}</span>
-          </div>
         </button>
 
         <div className={styles.centerLine}>
@@ -138,12 +135,9 @@ export function BracketDuel({ info, animate, canUndo, onPick, onUndo }: BracketD
             badge
             badgeSize="md"
             imgClassName={styles.photo}
+            alt=""
           />
-          <div className={styles.gradient} />
           {pickedSide === 'right' && <div className={styles.winHeart}>♥</div>}
-          <div className={styles.caption}>
-            <span className={styles.name}>{right.name}</span>
-          </div>
         </button>
       </div>
 
@@ -154,8 +148,8 @@ export function BracketDuel({ info, animate, canUndo, onPick, onUndo }: BracketD
           className={styles.circleBtn}
           disabled={pickedSide !== null}
           onClick={() => choose('left')}
-          aria-label={`Выбрать ${left.name}`}
-          title={`Выбрать ${left.name} (←)`}
+          aria-label="Выбрать левый вариант"
+          title="Выбрать левый вариант (←)"
         >
           ←
         </button>
@@ -175,15 +169,15 @@ export function BracketDuel({ info, animate, canUndo, onPick, onUndo }: BracketD
           className={`${styles.circleBtn} ${styles.circleBtnRight}`}
           disabled={pickedSide !== null}
           onClick={() => choose('right')}
-          aria-label={`Выбрать ${right.name}`}
-          title={`Выбрать ${right.name} (→)`}
+          aria-label="Выбрать правый вариант"
+          title="Выбрать правый вариант (→)"
         >
           →
         </button>
       </div>
 
       <p className={styles.kbdHint}>
-        Нажмите на фото или используйте клавиши ← и → на клавиатуре
+        Нажмите на карточку или используйте клавиши ← и → на клавиатуре
       </p>
     </section>
   );

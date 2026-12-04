@@ -120,20 +120,12 @@
 }
 
 .winnerPhoto {
-  width: 176px;
-  height: 176px;
+  width: 208px;
+  height: 208px;
   border-radius: 20px;
   object-fit: cover;
   border: 3px solid var(--accent-gold);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  z-index: 1;
-}
-
-.winnerTitle {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
   z-index: 1;
 }
 
@@ -169,7 +161,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  min-width: 204px;
+  min-width: 112px;
 }
 
 .roundHeader {
@@ -250,11 +242,11 @@
 
 .slot {
   width: 100%;
-  height: 46px;
-  padding: 6px 10px;
+  height: 68px;
+  padding: 6px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
 }
 
 .slotWinner {
@@ -265,29 +257,17 @@
   background-color: rgba(245, 197, 24, 0.18);
 }
 
-.slotChamp .slotName {
-  color: var(--accent-gold);
-}
-
 .slotLoser {
   opacity: 0.38;
 }
 
 .slotImg {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
   object-fit: cover;
   background-color: var(--card-inner);
   flex-shrink: 0;
-}
-
-.slotName {
-  font-size: 13px;
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .slotEmpty {
@@ -299,7 +279,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  min-width: 180px;
+  min-width: 156px;
 }
 
 .championCenter {
@@ -310,8 +290,8 @@
 }
 
 .championCard {
-  width: 170px;
-  min-height: 190px;
+  width: 152px;
+  min-height: 172px;
   padding: 16px;
   border-radius: var(--radius-card);
   border: 2px solid var(--accent-gold);
@@ -335,17 +315,11 @@
 }
 
 .championImg {
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   border-radius: var(--radius-md);
   object-fit: cover;
   background-color: var(--card-inner);
-}
-
-.championName {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--accent-gold);
 }
 
 .championPlaceholder {

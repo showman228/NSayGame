@@ -28,11 +28,11 @@ export function Bracket() {
   const [picks, setPicks] = useState<BracketPick[]>([]);
   const [exporting, setExporting] = useState(false);
   const defaultAnimate = useDefaultAnimationEnabled();
-  const [animateGifs, setAnimateGifs] = useState(defaultAnimate);
+  const [playVideos, setPlayVideos] = useState(defaultAnimate);
   const resultExportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setAnimateGifs(defaultAnimate);
+    setPlayVideos(defaultAnimate);
   }, [defaultAnimate]);
 
   useEffect(() => {
@@ -95,8 +95,8 @@ export function Bracket() {
     }
   }
 
-  const hasGifs = template.items.some((it) => it.kind === 'gif');
-  const effectiveAnimate = animateGifs && !exporting;
+  const hasVideos = template.items.some((it) => it.kind === 'video');
+  const effectiveAnimate = playVideos && !exporting;
 
   return (
     <main className={styles.page}>
@@ -109,13 +109,13 @@ export function Bracket() {
         </div>
 
         <div className={styles.controls}>
-          {hasGifs && (
+          {hasVideos && (
             <Button
               variant="secondary"
               size="sm"
-              onClick={() => setAnimateGifs((v) => !v)}
+              onClick={() => setPlayVideos((v) => !v)}
             >
-              {animateGifs ? '⏸ Пауза GIF' : '▶ Анимация GIF'}
+              {playVideos ? '⏸ Пауза MP4' : '▶ Играть MP4'}
             </Button>
           )}
           <Button variant="secondary" size="sm" onClick={() => handleReset(true)}>
@@ -173,8 +173,8 @@ export function Bracket() {
                   item={bracket.champion}
                   animate={effectiveAnimate}
                   imgClassName={styles.winnerPhoto}
+                  alt=""
                 />
-                <h2 className={styles.winnerTitle}>{bracket.champion.name}</h2>
               </div>
             )}
 

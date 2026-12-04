@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ResolvedTemplateItem } from '../types';
 import styles from './MediaImage.module.css';
 
@@ -27,6 +27,44 @@ interface MediaImageProps {
   className?: string;
   imgClassName?: string;
   draggable?: boolean;
+  alt?: string;
+}
+
+function AutoPlayVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster: string;
+  className: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.muted = true;
+    const p = el.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  }, [src]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      className={className}
+      autoPlay
+      loop
+      muted
+      playsInline
+      disablePictureInPicture
+      draggable={false}
+    />
+  );
 }
 
 export function MediaImage({
@@ -37,33 +75,37 @@ export function MediaImage({
   className = '',
   imgClassName = '',
   draggable,
+  alt,
 }: MediaImageProps) {
-  const isGif = item.kind === 'gif';
-  const src = isGif && !animate ? item.posterUrl : item.imageUrl;
+  const isVideo = item.kind === 'video';
+  const resolvedAlt = alt !== undefined ? alt : item.name;
+  const mediaClass = badge
+    ? `${styles.img} ${imgClassName}`.trim()
+    : `${imgClassName} ${className}`.trim();
 
-  if (!badge || !isGif) {
-    return (
+  const mediaEl =
+    isVideo && animate ? (
+      <AutoPlayVideo src={item.imageUrl} poster={item.posterUrl} className={mediaClass} />
+    ) : (
       <img
-        src={src}
-        alt={item.name}
-        className={`${imgClassName} ${className}`.trim()}
+        src={isVideo ? item.posterUrl : item.imageUrl}
+        alt={resolvedAlt}
+        className={mediaClass}
         draggable={draggable}
       />
     );
+
+  if (!badge || !isVideo) {
+    return mediaEl;
   }
 
   return (
     <div className={`${styles.wrap} ${className}`.trim()}>
-      <img
-        src={src}
-        alt={item.name}
-        className={`${styles.img} ${imgClassName}`.trim()}
-        draggable={draggable}
-      />
+      {mediaEl}
       <span
         className={`${styles.badge} ${badgeSize === 'md' ? styles.badgeMd : styles.badgeSm}`}
       >
-        GIF
+        MP4
       </span>
     </div>
   );

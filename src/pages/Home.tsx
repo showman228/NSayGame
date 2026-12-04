@@ -81,7 +81,7 @@ export function Home() {
                     <h3 className={styles.tplTitle}>{tpl.title}</h3>
                     <span className={styles.tplMeta}>
                       {tpl.items.length} фото
-                      {tpl.items.some((it) => it.kind === 'gif') ? ' · GIF' : ''}
+                      {tpl.items.some((it) => it.kind === 'video') ? ' · MP4' : ''}
                     </span>
                   </div>
                 </div>

@@ -48,6 +48,9 @@ export async function restoreDemoTemplate(): Promise<Template> {
   return demo;
 }
 
+const VIDEO_POSTER_FALLBACK =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%231c1c1e'/%3E%3Cpolygon points='48,38 84,60 48,82' fill='%239ca3af'/%3E%3C/svg%3E";
+
 export function resolveTemplate(template: Template): {
   resolved: ResolvedTemplate;
   revoke: () => void;
@@ -58,23 +61,46 @@ export function resolveTemplate(template: Template): {
     title: template.title,
     createdAt: template.createdAt,
     items: template.items.map((item) => {
-      const imageUrl = URL.createObjectURL(item.image);
+      const rawKind = item.kind as string | undefined;
+      const isVideo = rawKind === 'video' || item.image.type === 'video/mp4';
+
+      if (isVideo) {
+        const imageUrl = URL.createObjectURL(item.image);
+        urls.push(imageUrl);
+        let posterUrl = VIDEO_POSTER_FALLBACK;
+        if (item.poster) {
+          posterUrl = URL.createObjectURL(item.poster);
+          urls.push(posterUrl);
+        }
+        return {
+          id: item.id,
+          name: item.name,
+          imageUrl,
+          posterUrl,
+          kind: 'video',
+        };
+      }
+
+      // Legacy GIF items from older templates render safely as static images
+      const staticBlob =
+        rawKind === 'gif' || item.image.type === 'image/gif'
+          ? (item.poster ?? item.image)
+          : item.image;
+      const imageUrl = URL.createObjectURL(staticBlob);
       urls.push(imageUrl);
 
       let posterUrl = imageUrl;
-      if (item.poster) {
+      if (item.poster && item.poster !== staticBlob) {
         posterUrl = URL.createObjectURL(item.poster);
         urls.push(posterUrl);
       }
-
-      const kind = item.kind ?? (item.image.type === 'image/gif' ? 'gif' : 'image');
 
       return {
         id: item.id,
         name: item.name,
         imageUrl,
         posterUrl,
-        kind,
+        kind: 'image',
       };
     }),
   };

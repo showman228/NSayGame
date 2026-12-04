@@ -1,65 +1,68 @@
 import { describe, expect, it } from 'vitest';
 import {
-  detectAnimatedFile,
-  isAnimatedWebpBytes,
-  isApngBytes,
+  detectGifFile,
+  detectVideoFile,
   isGifBytes,
-  MAX_ANIMATED_BYTES,
+  isMp4Bytes,
+  MAX_VIDEO_BYTES,
   MediaUploadError,
-  validateAnimatedSize,
+  processUpload,
+  validateVideoSize,
 } from './imageResize';
 
-describe('animated image detection and validation', () => {
-  it('detects GIF87a and GIF89a signatures', () => {
-    const gif89 = new TextEncoder().encode('GIF89a\x01\x00\x01\x00');
-    const gif87 = new TextEncoder().encode('GIF87a\x01\x00\x01\x00');
-    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+function makeFtypBytes(
+  majorBrand: string,
+  compatBrands: string[] = [],
+): Uint8Array<ArrayBuffer> {
+  const size = 16 + compatBrands.length * 4;
+  const bytes = new Uint8Array(size);
+  bytes[0] = (size >>> 24) & 0xff;
+  bytes[1] = (size >>> 16) & 0xff;
+  bytes[2] = (size >>> 8) & 0xff;
+  bytes[3] = size & 0xff;
+  bytes.set(new TextEncoder().encode('ftyp'), 4);
+  bytes.set(new TextEncoder().encode(majorBrand), 8);
+  compatBrands.forEach((b, i) => {
+    bytes.set(new TextEncoder().encode(b), 16 + i * 4);
+  });
+  return bytes;
+}
 
-    expect(isGifBytes(gif89)).toBe(true);
-    expect(isGifBytes(gif87)).toBe(true);
-    expect(isGifBytes(png)).toBe(false);
+describe('MP4 detection, GIF rejection, and size validation', () => {
+  it('detects standard MP4 ISO BMFF ftyp signatures', () => {
+    expect(isMp4Bytes(makeFtypBytes('isom', ['iso2', 'avc1', 'mp41']))).toBe(true);
+    expect(isMp4Bytes(makeFtypBytes('mp42', ['isom']))).toBe(true);
+    expect(isMp4Bytes(makeFtypBytes('M4V '))).toBe(true);
   });
 
-  it('detects renamed GIF file by magic bytes even with wrong MIME type', async () => {
+  it('does not misclassify AVIF, HEIC, PNG, or GIF as MP4', () => {
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+    const gif = new TextEncoder().encode('GIF89a\x01\x00\x01\x00\x00\x00');
+
+    expect(isMp4Bytes(makeFtypBytes('avif', ['mif1']))).toBe(false);
+    expect(isMp4Bytes(makeFtypBytes('heic', ['mif1']))).toBe(false);
+    expect(isMp4Bytes(png)).toBe(false);
+    expect(isMp4Bytes(gif)).toBe(false);
+  });
+
+  it('detects MP4 by magic bytes even with empty or generic MIME type', async () => {
+    const mp4Bytes = makeFtypBytes('mp42', ['mp41']);
+    const blob = new Blob([mp4Bytes], { type: 'application/octet-stream' });
+    expect(await detectVideoFile(blob)).toBe(true);
+  });
+
+  it('detects GIF signatures and rejects GIF uploads with MediaUploadError', async () => {
     const gifBytes = new TextEncoder().encode('GIF89a\x01\x00\x01\x00');
-    const fakePngBlob = new Blob([gifBytes], { type: 'image/png' });
-    expect(await detectAnimatedFile(fakePngBlob)).toBe(true);
+    expect(isGifBytes(gifBytes)).toBe(true);
+
+    const gifFile = new File([gifBytes], 'anim.gif', { type: 'image/gif' });
+    expect(await detectGifFile(gifFile)).toBe(true);
+    await expect(processUpload(gifFile)).rejects.toThrow(MediaUploadError);
   });
 
-  it('detects animated WebP (VP8X with animation flag)', () => {
-    // RIFF + size(4) + WEBP + VP8X + chunkSize(4) + flags(0x02)
-    const animWebp = new Uint8Array(24);
-    animWebp.set(new TextEncoder().encode('RIFF'), 0);
-    animWebp.set(new TextEncoder().encode('WEBP'), 8);
-    animWebp.set(new TextEncoder().encode('VP8X'), 12);
-    animWebp[20] = 0x02; // animation bit
-
-    const staticWebp = new Uint8Array(animWebp);
-    staticWebp[20] = 0x00;
-
-    expect(isAnimatedWebpBytes(animWebp)).toBe(true);
-    expect(isAnimatedWebpBytes(staticWebp)).toBe(false);
-  });
-
-  it('detects APNG via acTL chunk before IDAT', () => {
-    // PNG signature (8) + dummy IHDR (4 len + 4 type + 0 data + 4 crc = 12) + acTL (12)
-    const apng = new Uint8Array(32);
-    apng.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 0);
-    apng.set(new TextEncoder().encode('IHDR'), 12);
-    apng.set(new TextEncoder().encode('acTL'), 24);
-
-    const staticPng = new Uint8Array(32);
-    staticPng.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 0);
-    staticPng.set(new TextEncoder().encode('IHDR'), 12);
-    staticPng.set(new TextEncoder().encode('IDAT'), 24);
-
-    expect(isApngBytes(apng)).toBe(true);
-    expect(isApngBytes(staticPng)).toBe(false);
-  });
-
-  it('enforces 8 MB size limit on animated files', () => {
-    expect(() => validateAnimatedSize(MAX_ANIMATED_BYTES, 'ok.gif')).not.toThrow();
-    expect(() => validateAnimatedSize(MAX_ANIMATED_BYTES + 1, 'big.gif')).toThrow(
+  it('enforces 20 MB size limit on MP4 files', () => {
+    expect(() => validateVideoSize(MAX_VIDEO_BYTES, 'ok.mp4')).not.toThrow();
+    expect(() => validateVideoSize(MAX_VIDEO_BYTES + 1, 'big.mp4')).toThrow(
       MediaUploadError,
     );
   });

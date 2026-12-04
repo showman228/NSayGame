@@ -14,6 +14,7 @@ interface DraftItem {
   poster?: Blob;
   kind: MediaKind;
   previewUrl: string;
+  posterUrl?: string;
 }
 
 export function CreateTemplate() {
@@ -38,15 +39,27 @@ export function CreateTemplate() {
       if (!active || !tpl) return;
       setTitle(tpl.title);
       const drafts: DraftItem[] = tpl.items.map((it) => {
-        const previewUrl = URL.createObjectURL(it.image);
+        const rawKind = it.kind as string | undefined;
+        const isVideo = rawKind === 'video' || it.image.type === 'video/mp4';
+        const mediaBlob =
+          !isVideo && (rawKind === 'gif' || it.image.type === 'image/gif')
+            ? (it.poster ?? it.image)
+            : it.image;
+        const previewUrl = URL.createObjectURL(mediaBlob);
         urlsRef.current.push(previewUrl);
+        let posterUrl: string | undefined;
+        if (isVideo && it.poster) {
+          posterUrl = URL.createObjectURL(it.poster);
+          urlsRef.current.push(posterUrl);
+        }
         return {
           id: it.id,
           name: it.name,
-          image: it.image,
-          poster: it.poster,
-          kind: it.kind ?? (it.image.type === 'image/gif' ? 'gif' : 'image'),
+          image: mediaBlob,
+          poster: isVideo ? it.poster : undefined,
+          kind: isVideo ? 'video' : 'image',
           previewUrl,
+          posterUrl,
         };
       });
       setItems(drafts);
@@ -67,7 +80,10 @@ export function CreateTemplate() {
 
   async function handleFiles(fileList: FileList | File[]) {
     const files = Array.from(fileList).filter(
-      (f) => f.type.startsWith('image/') || /\.gif$/i.test(f.name),
+      (f) =>
+        f.type.startsWith('image/') ||
+        f.type === 'video/mp4' ||
+        /\.(mp4|gif)$/i.test(f.name),
     );
     if (files.length === 0) return;
 
@@ -91,6 +107,11 @@ export function CreateTemplate() {
           const processed = await processUpload(file, 256);
           const previewUrl = URL.createObjectURL(processed.image);
           urlsRef.current.push(previewUrl);
+          let posterUrl: string | undefined;
+          if (processed.poster) {
+            posterUrl = URL.createObjectURL(processed.poster);
+            urlsRef.current.push(posterUrl);
+          }
           added.push({
             id: crypto.randomUUID(),
             name: cleanFileName(file.name) || `Элемент ${items.length + added.length + 1}`,
@@ -98,6 +119,7 @@ export function CreateTemplate() {
             poster: processed.poster,
             kind: processed.kind,
             previewUrl,
+            posterUrl,
           });
         } catch (err) {
           if (err instanceof MediaUploadError) {
@@ -169,7 +191,7 @@ export function CreateTemplate() {
             {templateId ? 'Редактировать шаблон' : 'Новый шаблон'}
           </h1>
           <p className={styles.sub}>
-            Загрузите чётное количество фото или GIF от {MIN_PHOTOS} до {MAX_PHOTOS} (8, 10, 12, 14 или 16) и подпишите каждый.
+            Загрузите чётное количество фото или MP4 от {MIN_PHOTOS} до {MAX_PHOTOS} (8, 10, 12, 14 или 16) и подпишите каждый.
           </p>
         </div>
         <Button variant="ghost" onClick={() => navigate(-1)}>
@@ -233,7 +255,7 @@ export function CreateTemplate() {
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/*,.gif"
+          accept="image/png,image/jpeg,image/webp,video/mp4,.mp4"
           multiple
           hidden
           onChange={(e) => {
@@ -247,10 +269,10 @@ export function CreateTemplate() {
         <div className={styles.dropTitle}>
           {processing
             ? 'Обрабатываем файлы…'
-            : 'Перетащите фото или GIF сюда (или нажмите для выбора)'}
+            : 'Перетащите фото или MP4 сюда (или нажмите для выбора)'}
         </div>
         <div className={styles.dropSub}>
-          PNG, JPG, WebP, <strong>GIF</strong> — анимация сохраняется полностью (до 8 МБ на GIF)
+          PNG, JPG, WebP, <strong>MP4</strong> — видео воспроизводится в Tier list и Bracket (до 20 МБ на MP4)
         </div>
       </div>
 
@@ -263,9 +285,22 @@ export function CreateTemplate() {
             return (
               <div key={item.id} className={styles.photoCard}>
                 <div className={styles.photoWrap}>
-                  <img src={item.previewUrl} alt={item.name} className={styles.photoImg} />
+                  {item.kind === 'video' ? (
+                    <video
+                      src={item.previewUrl}
+                      poster={item.posterUrl}
+                      className={styles.photoImg}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      disablePictureInPicture
+                    />
+                  ) : (
+                    <img src={item.previewUrl} alt={item.name} className={styles.photoImg} />
+                  )}
                   <span className={styles.photoIndex}>{idx + 1}</span>
-                  {item.kind === 'gif' && <span className={styles.gifBadge}>GIF</span>}
+                  {item.kind === 'video' && <span className={styles.videoBadge}>MP4</span>}
                   <button
                     type="button"
                     className={styles.removeBtn}

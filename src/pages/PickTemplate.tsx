@@ -76,7 +76,7 @@ export function PickTemplate() {
                 <span className={styles.cardTitle}>{tpl.title}</span>
                 <span className={styles.cardCount}>
                   {tpl.items.length}
-                  {tpl.items.some((it) => it.kind === 'gif') ? ' · GIF' : ' фото'}
+                  {tpl.items.some((it) => it.kind === 'video') ? ' · MP4' : ' фото'}
                 </span>
               </div>
             </button>

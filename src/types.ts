@@ -1,6 +1,6 @@
 export type GameId = 'wordle' | 'tierlist' | 'bracket';
 
-export type MediaKind = 'image' | 'gif';
+export type MediaKind = 'image' | 'video';
 
 export interface TemplateItem {
   id: string;

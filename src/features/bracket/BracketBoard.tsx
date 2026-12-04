@@ -73,8 +73,8 @@ export function BracketBoard({ bracket, animate }: BracketBoardProps) {
                     item={bracket.champion}
                     animate={animate}
                     imgClassName={styles.championImg}
+                    alt=""
                   />
-                  <span className={styles.championName}>{bracket.champion.name}</span>
                 </>
               ) : (
                 <span className={styles.championPlaceholder}>Финал</span>
@@ -107,10 +107,7 @@ function ReadOnlySlot({
       }`}
     >
       {item ? (
-        <>
-          <MediaImage item={item} animate={animate} imgClassName={styles.slotImg} />
-          <span className={styles.slotName}>{item.name}</span>
-        </>
+        <MediaImage item={item} animate={animate} imgClassName={styles.slotImg} alt="" />
       ) : (
         <span className={styles.slotEmpty}>—</span>
       )}

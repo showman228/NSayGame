@@ -144,40 +144,8 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
   transition: transform 0.24s ease;
-}
-
-.gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.35) 34%,
-    rgba(0, 0, 0, 0) 62%
-  );
-  pointer-events: none;
-}
-
-.caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 18px 20px;
-  pointer-events: none;
-}
-
-.name {
-  display: block;
-  color: #ffffff;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .winHeart {
@@ -305,13 +273,5 @@
     aspect-ratio: 4 / 5;
     min-height: 380px;
     border-radius: 20px;
-  }
-
-  .name {
-    font-size: 18px;
-  }
-
-  .caption {
-    padding: 12px;
   }
 }
